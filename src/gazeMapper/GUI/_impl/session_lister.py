@@ -84,7 +84,7 @@ class List:
     def _determine_column_count(self):
         column_layout = self._column_layout()
         signature = tuple((kind, value.name if isinstance(value, ColumnSpec) else value) for kind, value in column_layout)
-        if self._column_layout_signature is not None and signature != self._column_layout_signature:
+        if self._column_layout_signature is None or signature != self._column_layout_signature:
             self._column_layout_changed = True
         self._column_layout_signature = signature
         self._view_column_count = len(column_layout)
