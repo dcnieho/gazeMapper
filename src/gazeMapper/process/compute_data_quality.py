@@ -145,7 +145,7 @@ def compute_trial_data_quality(
             }
 
             setup = event_setups.get(event_name)
-            for plane_name in setup.get('planes', set()) if setup else ():
+            for plane_name in setup.get('planes', set()) if setup else ():  # NB. planes, not marker_assemblies, because gaze can only be mapped to planes
                 points_by_sample = plane_points.get(plane_name, {})
                 use_count = defaultdict(int)
                 positions = []
