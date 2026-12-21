@@ -11,23 +11,27 @@ import threading
 import time
 import datetime
 import typing
+from importlib.metadata import version as package_version
 import pathvalidate
 import natsort
 
-import imgui_bundle
 from imgui_bundle import imgui, immapp, imgui_md, hello_imgui, glfw_utils, icons_fontawesome_6 as ifa6
 import glfw
-import OpenGL
 import OpenGL.GL as gl
-import ETDQualitizer
 
-import glassesTools
 from glassesTools import annotation, aruco, camera_recording, gui as gt_gui, naming as gt_naming, marker as gt_marker, marker_assembly as gt_marker_assembly, plane as gt_plane, platform as gt_platform, process_pool, utils as gt_utils
 from glassesTools.gui import colors
 
-from ... import camera_calibration, config, marker, marker_assembly, process, project_watcher, session, type_utils, version
+from ... import camera_calibration, config, marker, marker_assembly, process, project_watcher, session, type_utils
 from .. import async_thread
 from . import callbacks, image_helper, session_lister, settings_editor, utils
+
+_GAZEMAPPER_VERSION = package_version("gazeMapper")
+_GLASSESTOOLS_VERSION = package_version("glassesTools")
+_ETDQUALITIZER_VERSION = package_version("ETDQualitizer")
+_PYOPENGL_VERSION = package_version("PyOpenGL")
+_GLFW_VERSION = package_version("glfw")
+_IMGUI_BUNDLE_VERSION = package_version("imgui-bundle")
 
 
 # add formatter for Marker IDs (marker id + aruco dict pairs)
@@ -3336,15 +3340,15 @@ class GUI:
             imgui.push_font(None, imgui.get_style().font_size_base*self._big_font_size_multiplier)
             imgui.text("gazeMapper")
             imgui.pop_font()
-            imgui.text(f"Version {version.__version__}")
+            imgui.text(f"Version {_GAZEMAPPER_VERSION}")
             imgui.text("Made by Diederick C. Niehorster")
             imgui.text("")
-            imgui_md.render(f"[glassesTools {glassesTools.version.__version__}](https://github.com/dcnieho/glassesTools)")
-            imgui_md.render(f"[ETDQualitizer {ETDQualitizer.version.__version__}](https://github.com/dcnieho/ETDQualitizer)")
+            imgui_md.render(f"[glassesTools {_GLASSESTOOLS_VERSION}](https://github.com/dcnieho/glassesTools)")
+            imgui_md.render(f"[ETDQualitizer {_ETDQUALITIZER_VERSION}](https://github.com/dcnieho/ETDQualitizer)")
             imgui.text(f"Python {sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}")
-            imgui.text(f"OpenGL {'.'.join(str(gl.glGetInteger(num)) for num in (gl.GL_MAJOR_VERSION, gl.GL_MINOR_VERSION))}, PyOpenGL {OpenGL.__version__}")
-            imgui.text(f"GLFW {'.'.join(str(num) for num in glfw.get_version())}, pyGLFW {glfw.__version__}")
-            imgui_md.render(f"ImGui {imgui.get_version()}, [imgui_bundle {imgui_bundle.__version__}](https://github.com/pthom/imgui_bundle)")
+            imgui.text(f"OpenGL {'.'.join(str(gl.glGetInteger(num)) for num in (gl.GL_MAJOR_VERSION, gl.GL_MINOR_VERSION))}, PyOpenGL {_PYOPENGL_VERSION}")
+            imgui.text(f"GLFW {'.'.join(str(num) for num in glfw.get_version())}, pyGLFW {_GLFW_VERSION}")
+            imgui_md.render(f"ImGui {imgui.get_version()}, [imgui_bundle {_IMGUI_BUNDLE_VERSION}](https://github.com/pthom/imgui_bundle)")
             match gt_platform.os:
                 case gt_platform.Os.Linux:
                     imgui.text(f"{platform.system()} {platform.release()}")
