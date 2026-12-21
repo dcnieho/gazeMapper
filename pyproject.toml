@@ -1,6 +1,42 @@
 [build-system]
 requires = [
-    "setuptools>=42",
+    "setuptools>=61",
     "wheel"
 ]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "gazeMapper"
+version = "2.0.0"
+description = "Automated world-based analysis of wearable eye tracker data."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Diederick Niehorster", email = "diederick_c.niehorster@humlab.lu.se" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "glassesTools[GUI]~=2.0",
+    "typeguard",
+    "uvloop; sys_platform != 'win32'",
+    "pyobjc-framework-Cocoa; sys_platform == 'darwin'",
+    "watchfiles",
+]
+
+[project.urls]
+"Source Code" = "https://github.com/dcnieho/gazeMapper"
+
+[project.gui-scripts]
+gazeMapper = "gazeMapper.GUI:run"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
