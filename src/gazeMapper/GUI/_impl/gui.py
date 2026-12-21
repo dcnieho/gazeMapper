@@ -105,7 +105,6 @@ class GUI:
         self._project_settings_pane : hello_imgui.DockableWindow|None   = None
         self._action_list_pane      : hello_imgui.DockableWindow|None   = None
         self._show_demo_window                                          = False
-        self._main_window_dpi_scale                                     : float|None = None
 
         self._big_font_size_multiplier                                  = 1.75
         self._icon_font_size_multiplier                                 = 4.2
@@ -168,25 +167,7 @@ class GUI:
         win = glfw_utils.glfw_window_hello_imgui()
         glfw.set_drop_callback(win, self._drop_callback)
 
-    def _scale_main_window_on_dpi_change(self):
-        win = glfw_utils.glfw_window_hello_imgui()
-        dpi_scale, _ = glfw.get_window_content_scale(win)
-        if dpi_scale <= 0:
-            return
-        if self._main_window_dpi_scale is None:
-            self._main_window_dpi_scale = dpi_scale
-            return
-        if dpi_scale == self._main_window_dpi_scale:
-            return
-
-        width, height = glfw.get_window_size(win)
-        if width > 0 and height > 0:
-            scale = dpi_scale / self._main_window_dpi_scale
-            glfw.set_window_size(win, round(width * scale), round(height * scale))
-            self._main_window_dpi_scale = dpi_scale
-
     def _pre_new_frame(self):
-        self._scale_main_window_on_dpi_change()
         self._update_windows()
 
     def _drop_callback(self, _: glfw._GLFWwindow, items: list[str]):
@@ -213,8 +194,9 @@ class GUI:
 
         runner_params.app_window_params.window_title = self._get_window_title()
 
-        runner_params.app_window_params.window_geometry.size = (1400, 700)
         runner_params.app_window_params.restore_previous_geometry = False
+        runner_params.app_window_params.window_geometry.size = (1400, 700)
+        runner_params.app_window_params.window_geometry.follow_monitor_scale = True
         runner_params.callbacks.setup_imgui_config = self._setup_imgui_config
         runner_params.callbacks.default_icon_font = hello_imgui.DefaultIconFont.font_awesome6
         runner_params.callbacks.post_init_add_platform_backend_callbacks = self._setup_glfw

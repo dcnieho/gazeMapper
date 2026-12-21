@@ -21,7 +21,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "glassesTools[GUI]~=2.0",
+    "glassesTools[GUI]~=2.1",
     "typeguard",
     "uvloop; sys_platform != 'win32'",
     "pyobjc-framework-Cocoa; sys_platform == 'darwin'",
