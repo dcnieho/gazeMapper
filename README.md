@@ -243,7 +243,7 @@ Example 1 is a minimum example, showing a short recording where a participant lo
 
         ![Project config](https://raw.githubusercontent.com/dcnieho/gazeMapper/master/.github/images/project_config_1.png?raw=true)
 4. Now that the project is set up, we are ready to import and process recordings.
-    1. On the `Sessions` pane, click `import eye tracker recordings`. There, select the [folder containing the example data](https://github.com/dcnieho/gazeMapper/tree/master/example_data/1_simple/data) (`1_simple/data`) and indicate its an `SMI ETG` recording. Note that you could also trigger import by drag-dropping a data folder onto gazeMapper. Note also that an SMI ETG recording has to be [prepared](#required-preprocessing-outside-gazemapper) before it can be imported by gazeMapper. This preparation has already been performed for the included example data.
+    1. On the `Sessions` pane, click `import eye tracker recordings`. There, select the [folder containing the example data](https://github.com/dcnieho/gazeMapper/tree/master/example_data/1_simple/data) (`1_simple/data`) and indicate its an `SMI ETG` recording. Note that you could also trigger import by drag-dropping a data folder onto gazeMapper.
     1. On the window that pops up, click `+ new session`, and name the session `1` (or any name you like). Expand session `1` on the left of the `Assign and import recordings` popup. You should now see the following:
 
         ![Add recording 1](https://raw.githubusercontent.com/dcnieho/gazeMapper/master/.github/images/add_recording_1_1.png?raw=true)
@@ -592,41 +592,6 @@ software before they can be imported into gazeMapper. These are:
   - Run the script (ensure you have the right packages installed, see the comment atop the script). An export of the recording will
     be made in a format that can be read by glassesTools and by default stored in the folder `somefolder/export_<recording>`. If you
     wish to use another export folder, set the variable `output_folder` (optional).
-- *SMI ETG*: For SMI ETG recordings, access to BeGaze is required and the following steps should be performed:
-  - **NB**: Note that it is critical that a [`SYNC_ET_TO_CAM` action](#actions) is performed for SMI ETG recordings. This is required because the gaze timestamps in the export file created below have an unknown zero that is not related to the scene video clock, and no info about offset between these clocks is available. The gaze signal and video feed have to be manually aligned (synchronized).
-  - Export gaze data: `Export` -> `Legacy: Export Raw Data to File`.
-    - In the `General` tab, make sure you select the following:
-      - `Channel`: enable both eyes
-      - `Points of Regard (POR)`: enable `Gaze position`, `Eye position`, `Gaze vector`
-      - `Binocular`: enable `Gaze position`
-      - `Misc Data`: enable `Frame counter`
-      - disable everything else
-    - In the Details tab, set:
-      - `Decimal places` to 4
-      - `Decimal separator` to `point`
-      - `Separator` to `Tab`
-      - enable `Single file output`
-    - This will create a text file with a name like `<experiment name>_<participant name>_<number> Samples.txt`
-      (e.g. `005-[5b82a133-6901-4e46-90bc-2a5e6f6c6ea9]_005_001 Samples.txt`). Move this file/these files to the
-      recordings folder and rename them. If, for instance, the folder contains the files `005-2-recording.avi`,
-      `005-2-recording.idf` and `005-2-recording.wav`, amongst others, for the recording you want to process,
-      rename the exported samples text file to `005-2-recording.txt`.
-  - Export the scene video:
-    - On the Dashboard, double click the scene video of the recording you want to export to open it in the scanpath tool.
-    - Right click on the video and select settings. Make the following settings in the `Cursor` tab:
-      - set `Gaze cursor` to `translucent dot`
-      - set `Line width` to 1
-      - set `Size` to 1
-    - Then export the video, `Export` -> `Export Scan Path Video`. In the options dialogue, make the following settings:
-      - set `Video Size` to the maximum (e.g. `(1280,960)` in my case)
-      - set `Frames per second` to the framerate of the scene camera (24 in my case)
-      - set `Encoder` to `Performance [FFmpeg]`
-      - set `Quality` to `High`
-      - set `Playback speed` to `100%`
-      - disable `Apply watermark`
-      - enable `Export stimulus audio`
-      - finally, click `Save as`, navigate to the folder containing the recording, and name it in the same format as the
-        gaze data export file we created above but replacing `recording` with `export`, e.g. `005-2-export.avi`.
 
 ## gazeMapper sessions
 ### Defining gazeMapper sessions
